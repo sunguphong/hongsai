@@ -507,7 +507,7 @@
       </div>
       <div class="panel flow" id="flow"></div>
       <div class="panel infra-table" id="infra-table"></div>
-      <p class="admin-note">근거: 각 서비스의 공개 GitHub 저장소 코드와 README (2026-11-19 확인). '추정'·'미확인'은 저장소가 없어 주소로만 판단한 항목입니다.</p>
+      <p class="admin-note">근거: 각 서비스의 GitHub 저장소 코드와 README (2026-11-19 확인, DK SM은 2026-12-03 비공개 저장소에서 확인). '추정'·'미확인'은 저장소가 없어 주소로만 판단한 항목입니다.</p>
     </section>
   </main>
 
@@ -526,6 +526,7 @@
     { name: "우리집 관리비", url: "https://sunguphong.github.io/apt-bill/#/", description: "아파트 관리비 내역을 기록하고 관리하는 앱", icon: "🧾", category: "생활", color: "#f97316" },
     { name: "The Daily Fit", url: "https://sunguphong.github.io/daily-fit/", description: "날씨와 일정에 맞춰 오늘의 코디를 추천하고 착장을 평가하는 AI 스타일 저널", icon: "👔", category: "생활", color: "#e879f9" },
     { name: "SAP 개발팀 개발 관리 보드", url: "https://contributions-rec-wiring-sign.trycloudflare.com/login", description: "SAP 개발팀의 개발 진행 현황을 관리하는 보드", icon: "🧑‍💻", category: "업무", color: "#22d3ee" },
+    { name: "DK SM 지식관리", url: "https://dk-sm-site-cwer.vercel.app/login", description: "SAP MM 장애 처리·설정 변경·문의 대응 이력을 정리하고 검색하는 지식베이스", icon: "📚", category: "업무", color: "#a3e635" },
   ];
 
   // 필터 버튼 순서. sites에 새 카테고리를 쓰면 버튼이 뒤에 자동으로 추가됩니다.
@@ -646,6 +647,11 @@
     "SAP 개발팀 개발 관리 보드": {
       hosting: ["자체 서버 (추정)"], server: ["Cloudflare Tunnel"], storage: [UNKNOWN], api: [UNKNOWN],
       note: "trycloudflare.com 임시 터널 주소. 터널을 다시 켜면 주소가 바뀜",
+    },
+    "DK SM 지식관리": {
+      hosting: ["Vercel"], server: ["Next.js 서버 (Vercel)", "Supabase", "GitHub Actions (예약 실행)"],
+      storage: ["Supabase (PostgreSQL)", "GitHub Actions 아티팩트 (백업)"], api: ["Claude API", "Cloudflare Turnstile"],
+      note: "Next.js + Supabase. 로그인 + 인증 앱(TOTP) 2단계 인증, 모든 테이블 소유자 전용 접근. 매주 DB 암호화 백업, 매일 무료 플랜 유지용 조회",
     },
   };
 
